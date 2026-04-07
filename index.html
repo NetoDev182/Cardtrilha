@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio de Trilhas | IFAM ZL 2026</title>
+    <!-- Importando a fonte Inter, padrão de interfaces modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.2);
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Efeito de luz de fundo (Glow) */
+        .blob {
+            position: fixed;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        /* Header Estilo Sticky Blur */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(3, 7, 18, 0.8);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-left: 2rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--text-main); }
+
+        /* Hero Section - Impacto Visual */
+        .hero {
+            padding: 120px 5% 80px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background: var(--accent-glow);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(180deg, #fff 0%, #9ca3af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Grid de Trilhas - Glassmorphism */
+        .trilhas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+            padding: 0 5% 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 { margin-bottom: 12px; font-size: 1.4rem; }
+        .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Formulário de Inscrição Estilo Minimal */
+        .form-section {
+            background: #090e1a;
+            padding: 100px 5%;
+            border-top: 1px solid var(--border);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255,255,255,0.07);
+        }
+
+        .btn-submit {
+            background: var(--accent);
+            color: #000;
+            width: 100%;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover {
+            transform: scale(1.02);
+            filter: brightness(1.1);
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Animação de Entrada */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blob"></div>
+
+    <header>
+        <div class="logo">IFAM<span>ZL</span>/ CARDÁPIO DE TRILHAS</div>
+        <nav>
+            <a href="#trilhas">Trilhas</a>
+            <a href="#agendar">Agendamento</a>
+            <a href="#">Sobre</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="badge">PROJETO DE EXTENSÃO 2026</div>
+        <h1>Cardápio de Trilhas.</h1>
+        <p>Vivencie a Amazônia através de trilhas guiadas, manejo sustentável e educação ambiental no IFAM Zona Leste.</p>
+        <button class="btn-submit" style="width: auto; padding: 18px 40px;" onclick="document.getElementById('agendar').scrollIntoView()">Iniciar Experiência</button>
+    </section>
+
+    <div id="trilhas" class="trilhas-grid">
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Solo">
+            <h3>Manejo de Solo</h3>
+            <p>Sinta a terra. Aprenda sobre compostagem orgânica e técnicas de plantio em solo amazônico.</p>
+        </div>
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1590610931812-4d101a059080?auto=format&fit=crop&w=800&q=80" alt="Fauna">
+            <h3>Fauna Regional</h3>
+            <p>Observação guiada de espécies locais e protocolos de conservação de animais silvestres.</p>
+        </div>
+        <div class="card reveal">
+            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="Trilha">
+            <h3>Trilha das Águas</h3>
+            <p>Caminhada técnica pelos igarapés, focando na preservação de nascentes e ecossistema local.</p>
+        </div>
+    </div>
+
+    <section id="agendar" class="form-section">
+        <div class="form-container reveal">
+            <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Agendamento</h2>
+            <p style="color: var(--text-muted); margin-bottom: 40px;">Selecione sua trilha e reserve uma data para o seu grupo.</p>
+            
+            <form id="trilhaForm">
+                <div class="input-group">
+                    <label>Nome da Instituição ou Líder</label>
+                    <input type="text" id="nome" placeholder="Ex: Universidade Federal..." required>
+                </div>
+                <div class="input-group">
+                    <label>Trilha de Interesse</label>
+                    <select id="escolha" required>
+                        <option value="solo">Manejo de Solo (Horta)</option>
+                        <option value="fauna">Fauna Regional</option>
+                        <option value="aguas">Trilha das Águas</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Data Preferencial</label>
+                    <input type="date" id="data" required>
+                </div>
+                <button type="submit" class="btn-submit">Confirmar Inscrição</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 IFAM Campus Manaus Zona Leste - Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Animação de Scroll (Reveal)
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Lógica do Formulário
+        document.getElementById('trilhaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value;
+            const data = document.getElementById('data').value;
+            
+            // Efeito de Feedback Moderno
+            const btn = e.target.querySelector('button');
+            btn.innerText = "Enviando...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert(`Inscrição para "${nome}" realizada com sucesso para o dia ${data}. Verifique seu e-mail!`);
+                btn.innerText = "Confirmar Inscrição";
+                btn.style.opacity = "1";
+                e.target.reset();
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
